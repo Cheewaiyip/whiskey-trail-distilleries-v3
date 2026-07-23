@@ -276,6 +276,18 @@
     "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"
   },
   {
+    "name": "Westford Hills Distillers",
+    "city": "Avon",
+    "state": "CT",
+    "founded": "1997",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Connecticut's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
     "name": "New Columbia Distillers",
     "city": "Washington",
     "state": "DC",
@@ -384,6 +396,18 @@
     "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"
   },
   {
+    "name": "Kolani Distillers",
+    "city": "Kailua-Kona",
+    "state": "HI",
+    "founded": "2006",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Hawaii's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
     "name": "Cedar Ridge Distillery",
     "city": "Swisher",
     "state": "IA",
@@ -406,6 +430,18 @@
     "notable_brands": "Cody Road",
     "notes": "",
     "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"
+  },
+  {
+    "name": "Distilled Resources Inc.",
+    "city": "Idaho Falls",
+    "state": "ID",
+    "founded": "1988",
+    "status": "Active",
+    "type": "Whiskey (contract distilling)",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Contract distiller; listed by VinePair as Idaho's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
   },
   {
     "name": "Grand Teton Distillery",
@@ -454,6 +490,18 @@
     "notable_brands": "Koval",
     "notes": "One of the first distilleries to open in Chicago post-Prohibition.",
     "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"
+  },
+  {
+    "name": "North Shore Distillery",
+    "city": "Lake Bluff",
+    "state": "IL",
+    "founded": "2004",
+    "status": "Active",
+    "type": "Malt Whiskey/Bourbon",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Illinois's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
   },
   {
     "name": "Whiskey Acres Distilling Co.",
@@ -543,13 +591,13 @@
     "name": "High Plains Distillery",
     "city": "Atchison",
     "state": "KS",
-    "founded": "c. 2011",
+    "founded": "2005",
     "status": "Active",
     "type": "Bourbon/Light Whiskey",
     "parent_company": "",
     "notable_brands": "Most Wanted Kansas Bourbon",
-    "notes": "",
-    "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"
+    "notes": "Listed by VinePair as Kansas's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
   },
   {
     "name": "Union Horse Distilling Co. (fmr. Dark Horse)",
@@ -1068,6 +1116,30 @@
     "source": "General historical sources"
   },
   {
+    "name": "Windon Distilling Co. (Blackwater)",
+    "city": "Berlin",
+    "state": "MD",
+    "founded": "2012",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "Sloop Betty",
+    "notes": "Listed by VinePair as Maryland's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Maine Distilleries (Cold River)",
+    "city": "Freeport",
+    "state": "ME",
+    "founded": "2005",
+    "status": "Active",
+    "type": "Whiskey/Vodka",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
     "name": "Journeyman Distillery",
     "city": "Three Oaks",
     "state": "MI",
@@ -1077,6 +1149,102 @@
     "parent_company": "",
     "notable_brands": "Featherbone Bourbon, Ravenswood Rye",
     "notes": "",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Temperance Distilling Co.",
+    "city": "Ann Arbor",
+    "state": "MI",
+    "founded": "1998",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Michigan's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "11 Wells Spirits",
+    "city": "St. Paul",
+    "state": "MN",
+    "founded": "c. 2012",
+    "status": "Active",
+    "type": "Bourbon/Rye",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "",
+    "source": "General historical sources"
+  },
+  {
+    "name": "O'Shaughnessy Distilling Co.",
+    "city": "Minneapolis",
+    "state": "MN",
+    "founded": "c. 2018",
+    "status": "Active",
+    "type": "Irish-American Whiskey",
+    "parent_company": "",
+    "notable_brands": "Keeper's Heart",
+    "notes": "Master distiller Brian Nation formerly of Midleton (Ireland).",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Phillips Distilling Co.",
+    "city": "Minneapolis",
+    "state": "MN",
+    "founded": "1935",
+    "status": "Active",
+    "type": "Whiskey (blended)",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Minnesota's oldest continuously active distillery; primarily known for vodka and liqueurs.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Holladay Distillery",
+    "city": "Weston",
+    "state": "MO",
+    "founded": "1856",
+    "status": "Active",
+    "type": "Bourbon",
+    "parent_company": "Missouri Ridge Distilling Co.",
+    "notable_brands": "McCormick",
+    "notes": "Oldest distillery west of the Mississippi River still operating on its original site.",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Cathead Distillery",
+    "city": "Jackson",
+    "state": "MS",
+    "founded": "2010",
+    "status": "Active",
+    "type": "Bourbon/Vodka/Gin",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "First legal distillery in Mississippi.",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Crittenden Distillery",
+    "city": "Kiln",
+    "state": "MS",
+    "founded": "2015",
+    "status": "Active",
+    "type": "Bourbon",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Family-run small-batch operation.",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Rich Grain Distilling",
+    "city": "Canton",
+    "state": "MS",
+    "founded": "2016",
+    "status": "Closed",
+    "type": "Bourbon",
+    "parent_company": "",
+    "notable_brands": "Mississippi Memory",
+    "notes": "Third legal distillery in Mississippi; closed in 2020, citing pandemic impact.",
     "source": "General historical sources"
   },
   {
@@ -1090,6 +1258,150 @@
     "notable_brands": "Montana Moonshine",
     "notes": "",
     "source": "General historical sources"
+  },
+  {
+    "name": "Broad Branch Distillery",
+    "city": "Winston-Salem",
+    "state": "NC",
+    "founded": "2013",
+    "status": "Active",
+    "type": "Whiskey/Rum",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Piedmont Distillers",
+    "city": "Madison",
+    "state": "NC",
+    "founded": "2005",
+    "status": "Active",
+    "type": "Corn Whiskey/Moonshine",
+    "parent_company": "",
+    "notable_brands": "Midnight Moon",
+    "notes": "North Carolina's first legal distillery since Prohibition; listed by VinePair as the state's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Southern Grace Distilleries",
+    "city": "Mount Pleasant",
+    "state": "NC",
+    "founded": "c. 2013",
+    "status": "Active",
+    "type": "Bourbon",
+    "parent_company": "",
+    "notable_brands": "Conviction Bourbon",
+    "notes": "Housed in a former county prison.",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Maple River Distillery",
+    "city": "Casselton",
+    "state": "ND",
+    "founded": "2009",
+    "status": "Active",
+    "type": "Whiskey/Vodka",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as North Dakota's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Cooper's Chase Distillery",
+    "city": "Ashland",
+    "state": "NE",
+    "founded": "2009",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Nebraska's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Willow Springs Distilling Company",
+    "city": "Omaha",
+    "state": "NE",
+    "founded": "1866",
+    "status": "Closed",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Nebraska's first distillery; grew to become the third-largest distillery in the US before the Great Depression. No longer operating.",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Flag Hill Distillery",
+    "city": "Lee",
+    "state": "NH",
+    "founded": "2004",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as New Hampshire's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Tamworth Distilling",
+    "city": "Tamworth",
+    "state": "NH",
+    "founded": "2015",
+    "status": "Active",
+    "type": "Whiskey (varied)",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Jersey Spirits Distilling Co.",
+    "city": "Fairfield Township",
+    "state": "NJ",
+    "founded": "2015",
+    "status": "Active",
+    "type": "White/Bourbon-mash Whiskey",
+    "parent_company": "",
+    "notable_brands": "Barnegat White Whiskey",
+    "notes": "First to distill and offer a true whiskey product in New Jersey since before Prohibition.",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Laird & Company",
+    "city": "Scobeyville",
+    "state": "NJ",
+    "founded": "1780",
+    "status": "Active",
+    "type": "Applejack/Whiskey",
+    "parent_company": "",
+    "notable_brands": "Laird's Straight Bourbon (newer release)",
+    "notes": "America's oldest licensed distillery, primarily known for apple brandy (applejack); the operating business dates to 1780, with family distilling tradition claimed back to the 1690s-1700s.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Santa Fe Spirits",
+    "city": "Santa Fe",
+    "state": "NM",
+    "founded": "2010",
+    "status": "Active",
+    "type": "Single Malt",
+    "parent_company": "",
+    "notable_brands": "Colkegan Single Malt",
+    "notes": "Listed by VinePair as New Mexico's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Frey Ranch Farmers & Distillers",
+    "city": "Fallon",
+    "state": "NV",
+    "founded": "2006",
+    "status": "Active",
+    "type": "Bourbon/Rye/Wheat",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Grain-to-glass distillery growing its own grain; listed by VinePair as Nevada's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
   },
   {
     "name": "Hillrock Estate Distillery",
@@ -1140,6 +1452,54 @@
     "source": "General historical sources"
   },
   {
+    "name": "Woodstone Creek Distillery",
+    "city": "Cincinnati",
+    "state": "OH",
+    "founded": "1998",
+    "status": "Active",
+    "type": "Bourbon/Single Malt/Rye",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Ohio's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Hochatown Distilling Co.",
+    "city": "Broken Bow",
+    "state": "OK",
+    "founded": "2015",
+    "status": "Active",
+    "type": "Bourbon",
+    "parent_company": "",
+    "notable_brands": "Loyal & True Reserve",
+    "notes": "",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Prairie Wolf Spirits",
+    "city": "Wheatland",
+    "state": "OK",
+    "founded": "2013",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Oklahoma's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Hood River Distillers",
+    "city": "Hood River",
+    "state": "OR",
+    "founded": "1934",
+    "status": "Active",
+    "type": "Whiskey (blended/sourced + own)",
+    "parent_company": "",
+    "notable_brands": "Pendleton Whisky (Canadian-sourced, bottled/blended in OR)",
+    "notes": "Listed by VinePair as Oregon's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
     "name": "Westward Whiskey",
     "city": "Portland",
     "state": "OR",
@@ -1186,6 +1546,54 @@
     "notable_brands": "Old Overholt (brand continues, now made elsewhere)",
     "notes": "Abraham Overholt's original rye operation; closed at Prohibition (1919), never reopened; site now a museum.",
     "source": "General historical sources"
+  },
+  {
+    "name": "Newport Distilling Company",
+    "city": "Newport",
+    "state": "RI",
+    "founded": "2006",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Rhode Island's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Sons of Liberty Spirits Co.",
+    "city": "South Kingstown",
+    "state": "RI",
+    "founded": "c. 2011",
+    "status": "Active",
+    "type": "American Single Malt",
+    "parent_company": "",
+    "notable_brands": "Battle Cry",
+    "notes": "",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Firefly Distillery",
+    "city": "Timmonsville",
+    "state": "SC",
+    "founded": "2005",
+    "status": "Active",
+    "type": "Whiskey/Moonshine",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as South Carolina's oldest continuously active distillery; also a joint-venture partner for Buffalo Trace's Firefly Moonshine.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Dakota Spirits Distillery",
+    "city": "Pierre",
+    "state": "SD",
+    "founded": "2006",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as South Dakota's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
   },
   {
     "name": "Cascade Hollow / George Dickel Distillery",
@@ -1284,6 +1692,18 @@
     "source": "General historical sources"
   },
   {
+    "name": "Mockingbird Distillery",
+    "city": "Wimberley",
+    "state": "TX",
+    "founded": "1995",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Texas's oldest continuously active distillery, predating both Garrison Brothers and Balcones.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
     "name": "High West Distillery",
     "city": "Park City",
     "state": "UT",
@@ -1344,6 +1764,18 @@
     "source": "General historical sources"
   },
   {
+    "name": "Vermont Spirits Distilling Co.",
+    "city": "Quechee",
+    "state": "VT",
+    "founded": "1999",
+    "status": "Active",
+    "type": "Whiskey/Vodka",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Vermont's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
     "name": "WhistlePig Farm",
     "city": "Shoreham",
     "state": "VT",
@@ -1366,6 +1798,18 @@
     "notable_brands": "Copperworks American Single Malt",
     "notes": "",
     "source": "General historical sources"
+  },
+  {
+    "name": "Dry Fly Distilling",
+    "city": "Spokane",
+    "state": "WA",
+    "founded": "2007",
+    "status": "Active",
+    "type": "Bourbon/Wheat Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Washington's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
   },
   {
     "name": "Westland Distillery",
@@ -1392,6 +1836,18 @@
     "source": "General historical sources"
   },
   {
+    "name": "Great Lakes Distillery",
+    "city": "Milwaukee",
+    "state": "WI",
+    "founded": "2004",
+    "status": "Active",
+    "type": "Whiskey/Vodka/Gin",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as Wisconsin's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
     "name": "Wollersheim Distillery",
     "city": "Prairie du Sac",
     "state": "WI",
@@ -1402,5 +1858,53 @@
     "notable_brands": "",
     "notes": "Family winery with roots in 19th-century Wisconsin viticulture; added distilling in the 2010s.",
     "source": "General historical sources"
+  },
+  {
+    "name": "Smooth Ambler Spirits",
+    "city": "Maxwelton",
+    "state": "WV",
+    "founded": "2009",
+    "status": "Active",
+    "type": "Bourbon/Rye",
+    "parent_company": "",
+    "notable_brands": "Smooth Ambler Old Scout",
+    "notes": "",
+    "source": "General historical sources"
+  },
+  {
+    "name": "West Virginia Distilling Co.",
+    "city": "Morgantown",
+    "state": "WV",
+    "founded": "1999",
+    "status": "Active",
+    "type": "Whiskey",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "Listed by VinePair as West Virginia's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
+  },
+  {
+    "name": "Brush Creek Distillery",
+    "city": "Saratoga",
+    "state": "WY",
+    "founded": "c. 2016",
+    "status": "Active",
+    "type": "Bourbon/Rye",
+    "parent_company": "",
+    "notable_brands": "",
+    "notes": "",
+    "source": "General historical sources"
+  },
+  {
+    "name": "Wyoming Whiskey",
+    "city": "Kirby",
+    "state": "WY",
+    "founded": "2006 (founded) / 2009 (first distilling)",
+    "status": "Active",
+    "type": "Bourbon",
+    "parent_company": "",
+    "notable_brands": "Wyoming Whiskey",
+    "notes": "Listed by VinePair as Wyoming's oldest continuously active distillery.",
+    "source": "VinePair: The Oldest Distillery in Every State (2023)"
   }
 ]

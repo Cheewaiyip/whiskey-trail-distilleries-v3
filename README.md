@@ -7,7 +7,7 @@ sample of the modern craft-distilling boom.
 
 ## What's in it
 
-`american_whiskey_distilleries.csv` / `.json` — 117 entries with:
+`american_whiskey_distilleries.csv` / `.json` — 159 entries across all 50 states with:
 
 | Field | Description |
 |---|---|
@@ -49,8 +49,27 @@ exhaustive list of "every whiskey distillery in America, ever" impractical:
   updated in **May 2017**, so it reflects a snapshot, not the current
   landscape. A handful of newer (post-2017) distilleries were added from
   other sourcing where noted.
-- **32 of 50 states** are currently represented. The remaining states aren't
-  necessarily distillery-free — they just aren't covered yet in this pass.
+- **All 50 states are now represented**, largely thanks to a second source,
+  [VinePair's "Oldest Distillery in Every State"](https://vinepair.com/articles/america-oldest-distillery-every-state/)
+  (2023), which cross-checks the "oldest continuously active" distillery
+  per state. That source is more recent than the 2017 craft-distillery list,
+  so entries citing it can be treated as confirmed-active as of late 2023.
+
+### Status verification
+
+Since the primary craft-distillery source dates to 2017, a spot-check pass
+was run against 7 of the smaller/lesser-known entries pulled from that list
+(Rock Town Distillery, Hamilton Distillers, Litchfield Distillery, ASW
+Distillery, Union Horse Distilling, Atelier Vie, and Painted Stave Distilling)
+by searching for current operating status. All 7 were confirmed still open
+as of 2025–2026. That's a reasonably encouraging sign for the entries
+included here, but it was a sample, not a full audit — the entries pulled
+from the 2017 list were also chosen selectively (more established-sounding
+operations over one-line "we plan to release a whiskey someday" listings),
+which likely biases the sample toward survivors. Two entries in this dataset
+are already marked `Closed` based on direct evidence found during research
+(Rich Grain Distilling, MS; Willow Springs Distilling Co., NE), and others
+almost certainly exist among the ~70 unverified 2017-sourced entries.
 
 In short: treat this as a strong, sourced starting point — especially solid
 for Kentucky/Tennessee history and the major current producers — not a
@@ -60,6 +79,7 @@ a project like this gets more complete over time.
 ## Sources
 
 - [Sku's Recent Eats: The Complete List of American Whiskey Distilleries & Brands](https://recenteats.blogspot.com/p/the-complete-list-of-american-whiskey.html) (as of May 2017)
+- [VinePair: The Oldest Distillery in Every State](https://vinepair.com/articles/america-oldest-distillery-every-state/) (2023)
 - [Wikipedia: Stitzel–Weller Distillery](https://en.wikipedia.org/wiki/Stitzel%E2%80%93Weller_Distillery), [Early Times](https://en.wikipedia.org/wiki/Early_Times), [Atherton Whiskey](https://en.wikipedia.org/wiki/Atherton_Whiskey), [A. Smith Bowman Distillery](https://en.wikipedia.org/wiki/A._Smith_Bowman_Distillery), [Garrison Brothers Distillery](https://en.wikipedia.org/wiki/Garrison_Brothers_Distillery), [Kings County Distillery](https://en.wikipedia.org/wiki/Kings_County_Distillery), [High West Distillery](https://en.wikipedia.org/wiki/High_West_Distillery), [Westland Distillery](https://en.wikipedia.org/wiki/Westland_Distillery), [WhistlePig](https://en.wikipedia.org/wiki/WhistlePig)
 - [Tennessee Encyclopedia: Historic Distilleries](https://tennesseeencyclopedia.net/entries/historic-distilleries/), [George Dickel Distillery](https://tennesseeencyclopedia.net/entries/george-dickel-distillery/)
 - [Whisky Advocate: Pennsylvania's Lost Legacy](https://whiskyadvocate.com/Pennsylvania-s-Lost-Legacy)
@@ -68,9 +88,8 @@ a project like this gets more complete over time.
 
 ## Roadmap ideas
 
-- Fill in the remaining ~18 states.
+- Run a full status-verification pass on the remaining ~70 entries sourced
+  from the 2017 list (only 7 have been individually spot-checked so far).
 - Add a verification pass on distilleries flagged `c.` (approximate founding year).
-- Cross-check "Active" status against current distillery websites/social media,
-  since craft operations open and close often.
 - Consider a lightweight browsing/filter tool (like a sibling project) on top
   of this data.

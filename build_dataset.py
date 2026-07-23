@@ -17,6 +17,7 @@ WIKI = "Wikipedia"
 TENN_ENCYC = "Tennessee Encyclopedia"
 GENERAL = "General historical sources"
 RECENTEATS = "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"
+VINEPAIR = "VinePair: The Oldest Distillery in Every State (2023)"
 
 # ---------------- HISTORICAL / FOUNDATIONAL ----------------
 add("George Washington's Distillery", "Mount Vernon", "VA", "1797", "Historic Site",
@@ -367,8 +368,8 @@ add("Mississippi River Distilling Co.", "Le Claire", "IA", "c. 2010", "Active", 
 # Kansas
 add("Union Horse Distilling Co. (fmr. Dark Horse)", "Lenexa", "KS", "c. 2011", "Active",
     "White Whiskey/Bourbon/Rye", "", "Reunion Rye", "", RECENTEATS)
-add("High Plains Distillery", "Atchison", "KS", "c. 2011", "Active", "Bourbon/Light Whiskey", "",
-    "Most Wanted Kansas Bourbon", "", RECENTEATS)
+add("High Plains Distillery", "Atchison", "KS", "2005", "Active", "Bourbon/Light Whiskey", "",
+    "Most Wanted Kansas Bourbon", "Listed by VinePair as Kansas's oldest continuously active distillery.", VINEPAIR)
 
 # Louisiana
 add("Atelier Vie", "New Orleans", "LA", "c. 2014", "Active", "Rice Whiskey/Bourbon", "",
@@ -395,6 +396,148 @@ add("Journeyman Distillery", "Three Oaks", "MI", "2011", "Active", "Bourbon/Rye/
 
 add("Cleveland Whiskey", "Cleveland", "OH", "c. 2012", "Active", "Bourbon/Rye", "",
     "Cleveland Whiskey", "Known for accelerated-maturation ('rapid aging') techniques.", GENERAL)
+
+# ---------------- REMAINING STATES (round 2) ----------------
+
+# Hawaii
+add("Kolani Distillers", "Kailua-Kona", "HI", "2006", "Active", "Whiskey", "", "",
+    "Listed by VinePair as Hawaii's oldest continuously active distillery.", VINEPAIR)
+
+# Maine
+add("Maine Distilleries (Cold River)", "Freeport", "ME", "2005", "Active", "Whiskey/Vodka", "", "",
+    "", VINEPAIR)
+
+# Michigan (in addition to Journeyman, added earlier)
+add("Temperance Distilling Co.", "Ann Arbor", "MI", "1998", "Active", "Whiskey", "", "",
+    "Listed by VinePair as Michigan's oldest continuously active distillery.", VINEPAIR)
+
+# Minnesota
+add("Phillips Distilling Co.", "Minneapolis", "MN", "1935", "Active", "Whiskey (blended)", "", "",
+    "Listed by VinePair as Minnesota's oldest continuously active distillery; primarily known for vodka and liqueurs.", VINEPAIR)
+add("11 Wells Spirits", "St. Paul", "MN", "c. 2012", "Active", "Bourbon/Rye", "", "", "", GENERAL)
+add("O'Shaughnessy Distilling Co.", "Minneapolis", "MN", "c. 2018", "Active", "Irish-American Whiskey",
+    "", "Keeper's Heart", "Master distiller Brian Nation formerly of Midleton (Ireland).", GENERAL)
+
+# Mississippi
+add("Cathead Distillery", "Jackson", "MS", "2010", "Active", "Bourbon/Vodka/Gin", "", "",
+    "First legal distillery in Mississippi.", GENERAL)
+add("Crittenden Distillery", "Kiln", "MS", "2015", "Active", "Bourbon", "", "",
+    "Family-run small-batch operation.", GENERAL)
+add("Rich Grain Distilling", "Canton", "MS", "2016", "Closed", "Bourbon", "", "Mississippi Memory",
+    "Third legal distillery in Mississippi; closed in 2020, citing pandemic impact.", GENERAL)
+
+# Missouri
+add("Holladay Distillery", "Weston", "MO", "1856", "Active", "Bourbon", "Missouri Ridge Distilling Co.",
+    "McCormick", "Oldest distillery west of the Mississippi River still operating on its original site.", GENERAL)
+
+# Nebraska
+add("Willow Springs Distilling Company", "Omaha", "NE", "1866", "Closed", "Whiskey", "", "",
+    "Nebraska's first distillery; grew to become the third-largest distillery in the US before the Great Depression. No longer operating.", GENERAL)
+add("Cooper's Chase Distillery", "Ashland", "NE", "2009", "Active", "Whiskey", "", "",
+    "Listed by VinePair as Nebraska's oldest continuously active distillery.", VINEPAIR)
+
+# Nevada
+add("Frey Ranch Farmers & Distillers", "Fallon", "NV", "2006", "Active", "Bourbon/Rye/Wheat", "", "",
+    "Grain-to-glass distillery growing its own grain; listed by VinePair as Nevada's oldest continuously active distillery.", VINEPAIR)
+
+# New Hampshire
+add("Flag Hill Distillery", "Lee", "NH", "2004", "Active", "Whiskey", "", "",
+    "Listed by VinePair as New Hampshire's oldest continuously active distillery.", VINEPAIR)
+add("Tamworth Distilling", "Tamworth", "NH", "2015", "Active", "Whiskey (varied)", "", "", "", GENERAL)
+
+# New Jersey
+add("Laird & Company", "Scobeyville", "NJ", "1780", "Active", "Applejack/Whiskey", "",
+    "Laird's Straight Bourbon (newer release)",
+    "America's oldest licensed distillery, primarily known for apple brandy (applejack); the operating business dates to 1780, with family distilling tradition claimed back to the 1690s-1700s.", VINEPAIR)
+add("Jersey Spirits Distilling Co.", "Fairfield Township", "NJ", "2015", "Active", "White/Bourbon-mash Whiskey",
+    "", "Barnegat White Whiskey",
+    "First to distill and offer a true whiskey product in New Jersey since before Prohibition.", GENERAL)
+
+# New Mexico
+add("Santa Fe Spirits", "Santa Fe", "NM", "2010", "Active", "Single Malt", "", "Colkegan Single Malt",
+    "Listed by VinePair as New Mexico's oldest continuously active distillery.", VINEPAIR)
+
+# North Carolina
+add("Piedmont Distillers", "Madison", "NC", "2005", "Active", "Corn Whiskey/Moonshine", "",
+    "Midnight Moon",
+    "North Carolina's first legal distillery since Prohibition; listed by VinePair as the state's oldest continuously active distillery.", VINEPAIR)
+add("Broad Branch Distillery", "Winston-Salem", "NC", "2013", "Active", "Whiskey/Rum", "", "", "", GENERAL)
+add("Southern Grace Distilleries", "Mount Pleasant", "NC", "c. 2013", "Active", "Bourbon", "",
+    "Conviction Bourbon", "Housed in a former county prison.", GENERAL)
+
+# North Dakota
+add("Maple River Distillery", "Casselton", "ND", "2009", "Active", "Whiskey/Vodka", "", "",
+    "Listed by VinePair as North Dakota's oldest continuously active distillery.", VINEPAIR)
+
+# Ohio (in addition to Cleveland Whiskey, added earlier)
+add("Woodstone Creek Distillery", "Cincinnati", "OH", "1998", "Active", "Bourbon/Single Malt/Rye", "",
+    "", "Listed by VinePair as Ohio's oldest continuously active distillery.", VINEPAIR)
+
+# Oklahoma
+add("Prairie Wolf Spirits", "Wheatland", "OK", "2013", "Active", "Whiskey", "", "",
+    "Listed by VinePair as Oklahoma's oldest continuously active distillery.", VINEPAIR)
+add("Hochatown Distilling Co.", "Broken Bow", "OK", "2015", "Active", "Bourbon", "", "Loyal & True Reserve",
+    "", GENERAL)
+
+# Oregon (in addition to Westward Whiskey, added earlier)
+add("Hood River Distillers", "Hood River", "OR", "1934", "Active", "Whiskey (blended/sourced + own)",
+    "", "Pendleton Whisky (Canadian-sourced, bottled/blended in OR)",
+    "Listed by VinePair as Oregon's oldest continuously active distillery.", VINEPAIR)
+
+# Rhode Island
+add("Newport Distilling Company", "Newport", "RI", "2006", "Active", "Whiskey", "", "",
+    "Listed by VinePair as Rhode Island's oldest continuously active distillery.", VINEPAIR)
+add("Sons of Liberty Spirits Co.", "South Kingstown", "RI", "c. 2011", "Active", "American Single Malt",
+    "", "Battle Cry", "", GENERAL)
+
+# South Carolina
+add("Firefly Distillery", "Timmonsville", "SC", "2005", "Active", "Whiskey/Moonshine", "", "",
+    "Listed by VinePair as South Carolina's oldest continuously active distillery; also a joint-venture partner for Buffalo Trace's Firefly Moonshine.", VINEPAIR)
+
+# South Dakota
+add("Dakota Spirits Distillery", "Pierre", "SD", "2006", "Active", "Whiskey", "", "",
+    "Listed by VinePair as South Dakota's oldest continuously active distillery.", VINEPAIR)
+
+# Texas (in addition to Garrison Brothers and Balcones, added earlier)
+add("Mockingbird Distillery", "Wimberley", "TX", "1995", "Active", "Whiskey", "", "",
+    "Listed by VinePair as Texas's oldest continuously active distillery, predating both Garrison Brothers and Balcones.", VINEPAIR)
+
+# Vermont (in addition to WhistlePig, added earlier)
+add("Vermont Spirits Distilling Co.", "Quechee", "VT", "1999", "Active", "Whiskey/Vodka", "", "",
+    "Listed by VinePair as Vermont's oldest continuously active distillery.", VINEPAIR)
+
+# Washington (in addition to Westland and Copperworks, added earlier)
+add("Dry Fly Distilling", "Spokane", "WA", "2007", "Active", "Bourbon/Wheat Whiskey", "", "",
+    "Listed by VinePair as Washington's oldest continuously active distillery.", VINEPAIR)
+
+# West Virginia
+add("West Virginia Distilling Co.", "Morgantown", "WV", "1999", "Active", "Whiskey", "", "",
+    "Listed by VinePair as West Virginia's oldest continuously active distillery.", VINEPAIR)
+add("Smooth Ambler Spirits", "Maxwelton", "WV", "2009", "Active", "Bourbon/Rye", "",
+    "Smooth Ambler Old Scout", "", GENERAL)
+
+# Wisconsin (in addition to Wollersheim and Driftless Glen, added earlier)
+add("Great Lakes Distillery", "Milwaukee", "WI", "2004", "Active", "Whiskey/Vodka/Gin", "", "",
+    "Listed by VinePair as Wisconsin's oldest continuously active distillery.", VINEPAIR)
+
+# Wyoming
+add("Wyoming Whiskey", "Kirby", "WY", "2006 (founded) / 2009 (first distilling)", "Active", "Bourbon",
+    "", "Wyoming Whiskey",
+    "Listed by VinePair as Wyoming's oldest continuously active distillery.", VINEPAIR)
+add("Brush Creek Distillery", "Saratoga", "WY", "c. 2016", "Active", "Bourbon/Rye", "", "", "", GENERAL)
+
+# ---------------- CROSS-CHECK ADDITIONS FOR ALREADY-COVERED STATES ----------------
+add("Westford Hills Distillers", "Avon", "CT", "1997", "Active", "Whiskey", "", "",
+    "Listed by VinePair as Connecticut's oldest continuously active distillery.", VINEPAIR)
+
+add("North Shore Distillery", "Lake Bluff", "IL", "2004", "Active", "Malt Whiskey/Bourbon", "", "",
+    "Listed by VinePair as Illinois's oldest continuously active distillery.", VINEPAIR)
+
+add("Distilled Resources Inc.", "Idaho Falls", "ID", "1988", "Active", "Whiskey (contract distilling)",
+    "", "", "Contract distiller; listed by VinePair as Idaho's oldest continuously active distillery.", VINEPAIR)
+
+add("Windon Distilling Co. (Blackwater)", "Berlin", "MD", "2012", "Active", "Whiskey", "",
+    "Sloop Betty", "Listed by VinePair as Maryland's oldest continuously active distillery.", VINEPAIR)
 
 # sort by state then name for readability
 rows.sort(key=lambda r: (r["state"], r["name"]))
