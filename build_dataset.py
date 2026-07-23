@@ -539,6 +539,16 @@ add("Distilled Resources Inc.", "Idaho Falls", "ID", "1988", "Active", "Whiskey 
 add("Windon Distilling Co. (Blackwater)", "Berlin", "MD", "2012", "Active", "Whiskey", "",
     "Sloop Betty", "Listed by VinePair as Maryland's oldest continuously active distillery.", VINEPAIR)
 
+# ---------------------------------------------------------------------------
+# SCOPE FILTER: as of the "whiskey trail" narrowing, output is restricted to
+# Kentucky, Tennessee, and West Virginia. The full 50-state research above is
+# left in place (rows list) so it isn't lost -- only the exported files are
+# filtered. Remove or change WHISKEY_TRAIL_STATES to widen scope again.
+# ---------------------------------------------------------------------------
+WHISKEY_TRAIL_STATES = {"KY", "TN", "WV"}
+all_rows = rows
+rows = [r for r in all_rows if r["state"] in WHISKEY_TRAIL_STATES]
+
 # sort by state then name for readability
 rows.sort(key=lambda r: (r["state"], r["name"]))
 
@@ -553,7 +563,9 @@ with open("american_whiskey_distilleries.csv", "w", newline="", encoding="utf-8"
 with open("american_whiskey_distilleries.json", "w", encoding="utf-8") as f:
     json.dump(rows, f, indent=2, ensure_ascii=False)
 
-print(f"Total rows: {len(rows)}")
+print(f"Total rows (filtered to {sorted(WHISKEY_TRAIL_STATES)}): {len(rows)}")
+print(f"(full unfiltered research set: {len(all_rows)} rows across "
+      f"{len(set(r['state'] for r in all_rows))} states)")
 states = sorted(set(r["state"] for r in rows))
 print(f"States covered ({len(states)}): {', '.join(states)}")
 print(f"Active: {sum(1 for r in rows if r['status']=='Active')}")
