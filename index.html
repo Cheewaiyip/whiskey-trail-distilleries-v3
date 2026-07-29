@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whiskey Trail Distilleries Preview</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #f5efe5;
+      --panel: rgba(255, 251, 244, 0.9);
+      --panel-strong: #fffaf2;
+      --ink: #241b11;
+      --muted: #67543c;
+      --accent: #6c4728;
+      --accent-soft: #e7d4b5;
+      --border: rgba(82, 58, 33, 0.14);
+      --shadow: 0 20px 50px rgba(67, 43, 15, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(181, 121, 58, 0.22), transparent 30%),
+        radial-gradient(circle at top right, rgba(125, 85, 40, 0.14), transparent 26%),
+        linear-gradient(180deg, #f6efe4, #efe4d2);
+      color: var(--ink);
+    }
+
+    .shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #392617, #6d4527 62%, #a47238);
+      color: #fffaf3;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -70px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 245, 220, 0.28), transparent 65%);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      opacity: 0.82;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.04;
+    }
+
+    .hero-copy {
+      margin: 0;
+      max-width: 760px;
+      color: rgba(255, 250, 243, 0.92);
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .route-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .route-card {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.98), rgba(245, 236, 222, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .route-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(67, 43, 15, 0.12);
+    }
+
+    .route-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .route-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .panel-header {
+      padding: 16px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      padding: 0 16px 14px;
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: rgba(255, 251, 244, 0.86);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 15px;
+      outline: none;
+      color: var(--ink);
+    }
+
+    .search:focus {
+      border-color: rgba(108, 71, 40, 0.66);
+      box-shadow: 0 0 0 3px rgba(108, 71, 40, 0.12);
+    }
+
+    .list {
+      max-height: 720px;
+      overflow: auto;
+      padding: 0 12px 12px;
+    }
+
+    .card {
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(75, 49, 20, 0.08);
+    }
+
+    .card.active {
+      border-color: rgba(108, 71, 40, 0.52);
+      box-shadow: 0 12px 26px rgba(92, 61, 30, 0.12);
+    }
+
+    .card-name {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      line-height: 1.28;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: #f7f1e7;
+      border-radius: 999px;
+      padding: 4px 9px;
+    }
+
+    .card p {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .map-panel {
+      margin-bottom: 18px;
+      padding: 16px 16px 18px;
+      overflow: hidden;
+    }
+
+    .map-title {
+      margin: 0 0 4px;
+    }
+
+    .map-subtitle {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    #map {
+      width: 100%;
+      height: 560px;
+      border-radius: 18px;
+      border: 1px solid rgba(108, 71, 40, 0.18);
+      background: #efe4d2;
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      font-family: Inter, "Segoe UI", sans-serif;
+    }
+
+    .popup-name {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .popup-meta {
+      color: #67543c;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .legend-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.25);
+      display: inline-block;
+    }
+
+    .detail {
+      padding: 16px;
+      position: sticky;
+      top: 10px;
+    }
+
+    .detail-title {
+      margin: 0 0 10px;
+      font-size: 1.6rem;
+      line-height: 1.15;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .info-card {
+      background: #f7f1e7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .info-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-text {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.58;
+      font-size: 15px;
+    }
+
+    .soft-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .status-active { color: #2f6d38; }
+    .status-revived { color: #765009; }
+    .status-closed { color: #7d3d3d; }
+
+    .empty {
+      padding: 18px 8px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .detail { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="eyebrow">Whiskey trail dataset</div>
+      <h1>American Whiskey Distilleries</h1>
+      <p class="hero-copy">
+        Explore a curated Kentucky, Tennessee, and West Virginia distillery trail with live search and a focused detail panel that surfaces founding history, brands, and notes.
+      </p>
+      <div class="stats">
+        <div class="stat">48 entries</div>
+        <div class="stat">KY · TN · WV</div>
+        <div class="stat">Historical + modern producers</div>
+      </div>
+    </section>
+
+    <section id="route-strip" class="route-strip"></section>
+
+    <section class="panel map-panel">
+      <h3 class="map-title">Regional trail map</h3>
+      <p class="map-subtitle">Topographic terrain, major roadways, and cities/towns — click a marker or a list card to sync the two views.</p>
+      <div id="map"></div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch" style="background:#b5793a"></span>Kentucky</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#8a3a2a"></span>Tennessee</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#2f6d38"></span>West Virginia</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-header">
+          <strong>Trail explorer</strong>
+          <span id="result-count" class="pill">48 shown</span>
+        </div>
+        <div class="search-wrap">
+          <input id="search" class="search" type="search" placeholder="Search by name, city, state, style, or brand..." />
+        </div>
+        <div id="list" class="list"></div>
+      </section>
+
+      <aside id="detail" class="panel detail"></aside>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const distilleries = [
+      {"name": "A. Ph. Stitzel Distillery (Prohibition-era)", "city": "Louisville", "state": "KY", "founded": "c. 1870s", "status": "Closed", "type": "Bourbon", "parent_company": "", "notable_brands": "Stitzel-Weller lineage", "notes": "One of six Prohibition medicinal-whiskey permit holders; merged into what became Stitzel-Weller.", "source": "General historical sources"},
+      {"name": "Alltech Lexington Brewing & Distilling Co.", "city": "Lexington", "state": "KY", "founded": "c. 2010", "status": "Active", "type": "Bourbon/Malt", "parent_company": "Alltech", "notable_brands": "Town Branch, Pearse Lyons Reserve", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Barrel House Distilling Co.", "city": "Lexington", "state": "KY", "founded": "c. 2009", "status": "Active", "type": "Bourbon", "parent_company": "", "notable_brands": "Barrel House Bourbon, Rock Castle", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Barton 1792 Distillery", "city": "Bardstown", "state": "KY", "founded": "1879", "status": "Active", "type": "Bourbon", "parent_company": "Sazerac Co.", "notable_brands": "1792 Ridgemont Reserve, Very Old Barton, Ten High, Kentucky Gentleman", "notes": "Large-volume distillery producing many private-label and value bourbon brands.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Bluegrass Distillers", "city": "Lexington", "state": "KY", "founded": "c. 2015", "status": "Active", "type": "Bourbon/Rye/Corn", "parent_company": "", "notable_brands": "", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Boone County Distilling Co.", "city": "Independence", "state": "KY", "founded": "c. 2016", "status": "Active", "type": "Bourbon", "parent_company": "", "notable_brands": "Eighteen 33, Tanner's Curse", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Boundary Oak Distillery", "city": "Clermont (Bullitt Co.)", "state": "KY", "founded": "c. 2014", "status": "Active", "type": "Bourbon/Moonshine", "parent_company": "", "notable_brands": "", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Buffalo Trace Distillery", "city": "Frankfort", "state": "KY", "founded": "1773 (site)", "status": "Active", "type": "Bourbon/Rye", "parent_company": "Sazerac Co.", "notable_brands": "Buffalo Trace, Eagle Rare, Blanton's, E.H. Taylor, Van Winkle, W.L. Weller, Sazerac Rye", "notes": "Formerly George T. Stagg / Ancient Age Distillery; one of the most decorated distilleries in the US.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Castle & Key Distillery (Old Taylor)", "city": "Frankfort", "state": "KY", "founded": "2016 (revived)", "status": "Revived", "type": "Bourbon/Rye", "parent_company": "Peristyle LLC", "notable_brands": "Castle & Key", "notes": "Rebuilt from the ruins of the historic Old Taylor Distillery (1887).", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Corsair Distillery (Bowling Green)", "city": "Bowling Green", "state": "KY", "founded": "c. 2010", "status": "Active", "type": "Experimental/Malt", "parent_company": "", "notable_brands": "Corsair Triple Smoke", "notes": "Also operates a second location in Nashville, TN.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Dueling Grounds Distillery", "city": "Franklin", "state": "KY", "founded": "c. 2015", "status": "Active", "type": "Bourbon/White Whiskey", "parent_company": "", "notable_brands": "", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Four Roses Distillery", "city": "Lawrenceburg", "state": "KY", "founded": "1888", "status": "Active", "type": "Bourbon", "parent_company": "Kirin Holdings", "notable_brands": "Four Roses", "notes": "Known for its ten distinct bourbon recipes (5 mashbills x 2 yeast strains).", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Frankfort Distillery (Prohibition-era)", "city": "Louisville", "state": "KY", "founded": "c. 1870s", "status": "Closed", "type": "Bourbon", "parent_company": "", "notable_brands": "Four Roses", "notes": "One of six distilleries permitted to sell bottled bourbon for medicinal purposes during Prohibition; predecessor to the modern Four Roses company.", "source": "General historical sources"},
+      {"name": "Glenmore Distillery (Prohibition-era)", "city": "Owensboro", "state": "KY", "founded": "1870", "status": "Closed", "type": "Bourbon", "parent_company": "Sazerac", "notable_brands": "", "notes": "One of six Prohibition medicinal-whiskey permit holders; later folded into Sazerac's holdings.", "source": "General historical sources"},
+      {"name": "Glenns Creek Distilling", "city": "Frankfort", "state": "KY", "founded": "c. 2013", "status": "Active", "type": "Bourbon/Rye", "parent_company": "", "notable_brands": "OCD, Ryskie Rye", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Heaven Hill (Bernheim Distillery)", "city": "Louisville", "state": "KY", "founded": "1935", "status": "Active", "type": "Bourbon/Rye/Wheat/Corn", "parent_company": "Heaven Hill Brands", "notable_brands": "Evan Williams, Elijah Craig, Larceny, Rittenhouse Rye, Mellow Corn", "notes": "Last major family-owned distillery in Kentucky; distills at the Bernheim plant in Louisville.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "J.M. Atherton Company", "city": "Louisville", "state": "KY", "founded": "1867", "status": "Closed", "type": "Bourbon", "parent_company": "", "notable_brands": "Atherton Whiskey", "notes": "One of the notable 19th-century Louisville whiskey houses; did not survive to present day.", "source": "Wikipedia"},
+      {"name": "Jeptha Creed Distillery", "city": "Shelbyville", "state": "KY", "founded": "2016", "status": "Active", "type": "Bourbon", "parent_company": "", "notable_brands": "Jeptha Creed", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Jim Beam Distillery", "city": "Clermont & Boston", "state": "KY", "founded": "1795", "status": "Active", "type": "Bourbon/Rye", "parent_company": "Beam Suntory", "notable_brands": "Jim Beam, Knob Creek, Booker's, Basil Hayden's, Baker's, Old Grand-Dad, Old Crow, Old Overholt", "notes": "One of the largest and best-known bourbon producers in the world.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Kentucky Artisan Distillery (Copperhead)", "city": "Crestwood", "state": "KY", "founded": "c. 2012", "status": "Active", "type": "Bourbon/Rye (contract distilling)", "parent_company": "", "notable_brands": "Whiskey Row", "notes": "Distills and bottles for numerous other brands (Jefferson's, Barrell Craft, etc.).", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Kentucky Peerless Distilling Co.", "city": "Louisville", "state": "KY", "founded": "2014", "status": "Active", "type": "Bourbon/Rye", "parent_company": "", "notable_brands": "Peerless", "notes": "Revival of the historic Peerless brand, shuttered by Prohibition.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Limestone Branch Distillery", "city": "Lebanon", "state": "KY", "founded": "2011", "status": "Active", "type": "Bourbon/Rye/Moonshine", "parent_company": "Luxco (part owner)", "notable_brands": "Yellowstone, Minor Case", "notes": "Operated by members of the Beam family.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "MB Roland Distillery", "city": "Pembroke", "state": "KY", "founded": "2009", "status": "Active", "type": "Bourbon/Corn Whiskey", "parent_company": "", "notable_brands": "MB Roland", "notes": "One of the first modern microdistilleries in Kentucky.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Maker's Mark Distillery", "city": "Loretto", "state": "KY", "founded": "1953", "status": "Active", "type": "Bourbon", "parent_company": "Beam Suntory", "notable_brands": "Maker's Mark, Maker's 46", "notes": "Known for its wax-dipped bottles and wheated bourbon mashbill.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Michter's Distillery (Fort Nelson)", "city": "Louisville (Shively)", "state": "KY", "founded": "2015", "status": "Active", "type": "Bourbon/Rye", "parent_company": "Michter's Distillery LLC", "notable_brands": "Michter's", "notes": "Modern distillery unrelated to the historic Pennsylvania Michter's/Bomberger's site; brand revived in the 1990s using sourced whiskey before building this plant.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "National Distillers / Old Taylor Distillery", "city": "Frankfort", "state": "KY", "founded": "1887", "status": "Revived", "type": "Bourbon", "parent_company": "Peristyle LLC", "notable_brands": "Old Taylor (historic); now Castle & Key", "notes": "One of six Prohibition medicinal-whiskey permit holders; the historic Old Taylor site sat abandoned for decades before reopening in 2016 as Castle & Key.", "source": "General historical sources"},
+      {"name": "Neeley Family Distilling", "city": "Sparta", "state": "KY", "founded": "c. 2015", "status": "Active", "type": "Bourbon/Moonshine", "parent_company": "", "notable_brands": "", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "New Riff Distilling", "city": "Newport", "state": "KY", "founded": "2014", "status": "Active", "type": "Bourbon/Rye", "parent_company": "", "notable_brands": "New Riff, O.K.I.", "notes": "Founded by former owners of The Party Source liquor store.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "O.Z. Tyler Distillery (formerly Medley)", "city": "Owensboro", "state": "KY", "founded": "2016 (reopened)", "status": "Active", "type": "Bourbon/Rye", "parent_company": "Terressentia Corp.", "notable_brands": "O.Z. Tyler", "notes": "Site formerly home to the historic Medley Distillery.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Old Forester Distillery (Brown-Forman)", "city": "Louisville", "state": "KY", "founded": "1870", "status": "Active", "type": "Bourbon", "parent_company": "Brown-Forman", "notable_brands": "Old Forester, Coopers' Craft, Early Times", "notes": "First bourbon sold exclusively in sealed bottles; one of only six distilleries licensed to sell existing stocks for medicinal use during Prohibition.", "source": "General historical sources"},
+      {"name": "Old Pogue Distillery", "city": "Maysville", "state": "KY", "founded": "2012 (revived) / orig. 1876", "status": "Revived", "type": "Bourbon/Rye", "parent_company": "", "notable_brands": "Old Pogue, Limestone Landing", "notes": "Original distillery closed in the 1940s; brand survived as an independent bottler until the family reopened a new distillery in 2012.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Old Prentice Distillery (now Four Roses)", "city": "Lawrenceburg", "state": "KY", "founded": "1818", "status": "Active", "type": "Bourbon", "parent_company": "Kirin (Four Roses)", "notable_brands": "Four Roses", "notes": "Site has operated under several names; today the Four Roses Distillery.", "source": "General historical sources"},
+      {"name": "Schenley Distillery (Prohibition-era)", "city": "Frankfort", "state": "KY", "founded": "c. 1870s", "status": "Closed", "type": "Bourbon", "parent_company": "", "notable_brands": "", "notes": "One of six Prohibition medicinal-whiskey permit holders; distillery site is now part of Buffalo Trace.", "source": "General historical sources"},
+      {"name": "Second Sight Spirits", "city": "Ludlow", "state": "KY", "founded": "c. 2015", "status": "Active", "type": "Bourbon", "parent_company": "", "notable_brands": "", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Stitzel-Weller Distillery", "city": "Louisville", "state": "KY", "founded": "1935", "status": "Closed", "type": "Bourbon", "parent_company": "Diageo", "notable_brands": "W.L. Weller, Old Fitzgerald (historic); Pappy Van Winkle lineage", "notes": "Legendary wheated-bourbon distillery associated with Pappy Van Winkle; stopped distilling in 1992. Diageo reopened the site as a visitor experience (not full production) in 2014.", "source": "Wikipedia"},
+      {"name": "Three Boys Farm Distillery (fmr. Whiskey Thief)", "city": "Frankfort", "state": "KY", "founded": "c. 2014", "status": "Active", "type": "Bourbon/Rye", "parent_company": "", "notable_brands": "", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Wild Turkey Distillery", "city": "Lawrenceburg", "state": "KY", "founded": "1869", "status": "Active", "type": "Bourbon/Rye", "parent_company": "Campari Group", "notable_brands": "Wild Turkey, Russell's Reserve", "notes": "High-rye bourbon producer; sold by Pernod Ricard to Campari in 2009.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Wilderness Trail Distillery", "city": "Danville", "state": "KY", "founded": "2013", "status": "Active", "type": "Bourbon/Rye", "parent_company": "", "notable_brands": "Wilderness Trail", "notes": "", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Willett Distillery", "city": "Bardstown", "state": "KY", "founded": "1936 (orig.) / 2012 (revived)", "status": "Revived", "type": "Bourbon/Rye", "parent_company": "Kentucky Bourbon Distillers", "notable_brands": "Willett, Old Bardstown, Noah's Mill", "notes": "Independent bottler that resumed in-house distilling in 2012 after decades of sourcing.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Woodford Reserve Distillery (Labrot & Graham)", "city": "Versailles", "state": "KY", "founded": "1780s (site)", "status": "Active", "type": "Bourbon", "parent_company": "Brown-Forman", "notable_brands": "Woodford Reserve", "notes": "Historic site revived by Brown-Forman in 1996; smallest-volume of the major KY distilleries, known for pot-still bourbon.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Cascade Hollow / George Dickel Distillery", "city": "Tullahoma", "state": "TN", "founded": "1878", "status": "Active", "type": "Tennessee Whiskey", "parent_company": "Diageo", "notable_brands": "George Dickel", "notes": "George Dickel bought into the Cascade Hollow distillery in 1878; one of only two legal Tennessee whiskey distilleries for much of the 20th century.", "source": "Tennessee Encyclopedia"},
+      {"name": "Company Distilling", "city": "Townsend / Nashville", "state": "TN", "founded": "2020", "status": "Active", "type": "Tennessee Whiskey", "parent_company": "", "notable_brands": "", "notes": "Newer Tennessee entrant founded post-2017 (outside the primary 2017 source; included for currency).", "source": "General historical sources"},
+      {"name": "Corsair Distillery (Nashville)", "city": "Nashville", "state": "TN", "founded": "c. 2010", "status": "Active", "type": "Experimental/Malt", "parent_company": "", "notable_brands": "", "notes": "Second location of the Kentucky-founded Corsair brand.", "source": "Sku's Recent Eats: Complete List of American Whiskey Distilleries (as of 2017)"},
+      {"name": "Jack Daniel Distillery", "city": "Lynchburg", "state": "TN", "founded": "1866", "status": "Active", "type": "Tennessee Whiskey", "parent_company": "Brown-Forman", "notable_brands": "Jack Daniel's", "notes": "Registered as America's oldest registered distillery; closed by local prohibition 1910-1938, reopened after a county vote.", "source": "Tennessee Encyclopedia"},
+      {"name": "Nelson's Green Brier Distillery", "city": "Nashville", "state": "TN", "founded": "2014 (revived) / orig. 1860s", "status": "Revived", "type": "Tennessee Whiskey", "parent_company": "", "notable_brands": "Belle Meade Bourbon, Nelson's Green Brier", "notes": "Revival of a 19th-century Nashville whiskey family business shut down by state prohibition in 1909.", "source": "General historical sources"},
+      {"name": "Uncle Nearest, Inc.", "city": "Shelbyville", "state": "TN", "founded": "2017", "status": "Active", "type": "Tennessee Whiskey", "parent_company": "", "notable_brands": "Uncle Nearest 1856", "notes": "Honors Nathan 'Nearest' Green, the enslaved distiller who taught Jack Daniel to distill; founded post-dating the 2017 source list.", "source": "General historical sources"},
+      {"name": "Smooth Ambler Spirits", "city": "Maxwelton", "state": "WV", "founded": "2009", "status": "Active", "type": "Bourbon/Rye", "parent_company": "", "notable_brands": "Smooth Ambler Old Scout", "notes": "", "source": "General historical sources"},
+      {"name": "West Virginia Distilling Co.", "city": "Morgantown", "state": "WV", "founded": "1999", "status": "Active", "type": "Whiskey", "parent_company": "", "notable_brands": "", "notes": "Listed by VinePair as West Virginia's oldest continuously active distillery.", "source": "VinePair: The Oldest Distillery in Every State (2023)"}
+    ];
+
+    // Approximate town-center coordinates, keyed by "city|state" exactly as it appears above.
+    const CITY_COORDS = {
+      'Bardstown|KY': { lat: 37.8081, lng: -85.4669 },
+      'Bowling Green|KY': { lat: 36.9685, lng: -86.4808 },
+      'Clermont & Boston|KY': { lat: 37.9314, lng: -85.6719 },
+      'Clermont (Bullitt Co.)|KY': { lat: 37.9314, lng: -85.6719 },
+      'Crestwood|KY': { lat: 38.3323, lng: -85.4816 },
+      'Danville|KY': { lat: 37.6456, lng: -84.7724 },
+      'Frankfort|KY': { lat: 38.2009, lng: -84.8733 },
+      'Franklin|KY': { lat: 36.7220, lng: -86.5766 },
+      'Independence|KY': { lat: 38.9531, lng: -84.5555 },
+      'Lawrenceburg|KY': { lat: 38.0348, lng: -84.8983 },
+      'Lebanon|KY': { lat: 37.5709, lng: -85.2530 },
+      'Lexington|KY': { lat: 38.0406, lng: -84.5037 },
+      'Loretto|KY': { lat: 37.6473, lng: -85.3852 },
+      'Louisville|KY': { lat: 38.2527, lng: -85.7585 },
+      'Louisville (Shively)|KY': { lat: 38.2003, lng: -85.8261 },
+      'Ludlow|KY': { lat: 39.0862, lng: -84.5566 },
+      'Maysville|KY': { lat: 38.6412, lng: -83.7452 },
+      'Newport|KY': { lat: 39.0917, lng: -84.4958 },
+      'Owensboro|KY': { lat: 37.7719, lng: -87.1112 },
+      'Pembroke|KY': { lat: 36.7737, lng: -87.3169 },
+      'Shelbyville|KY': { lat: 38.2109, lng: -85.2266 },
+      'Sparta|KY': { lat: 38.6906, lng: -84.8672 },
+      'Versailles|KY': { lat: 38.0517, lng: -84.7288 },
+      'Lynchburg|TN': { lat: 35.2831, lng: -86.3783 },
+      'Nashville|TN': { lat: 36.1627, lng: -86.7816 },
+      'Shelbyville|TN': { lat: 35.4834, lng: -86.4606 },
+      'Townsend / Nashville|TN': { lat: 35.6737, lng: -83.7963 },
+      'Tullahoma|TN': { lat: 35.3623, lng: -86.2092 },
+      'Maxwelton|WV': { lat: 37.8656, lng: -80.2445 },
+      'Morgantown|WV': { lat: 39.6295, lng: -79.9559 }
+    };
+
+    const STATE_COLORS = { KY: '#b5793a', TN: '#8a3a2a', WV: '#2f6d38' };
+
+    const list = document.getElementById('list');
+    const detail = document.getElementById('detail');
+    const searchInput = document.getElementById('search');
+    const resultCount = document.getElementById('result-count');
+    const routeStrip = document.getElementById('route-strip');
+
+    const stateRoutes = [
+      {
+        state: 'KY',
+        title: 'Kentucky Bourbon Route',
+        subtitle: '40 distilleries',
+        description: 'Louisville, Frankfort, Bardstown, Lexington, and the Bluegrass core.'
+      },
+      {
+        state: 'TN',
+        title: 'Tennessee Whiskey Route',
+        subtitle: '6 distilleries',
+        description: 'Lynchburg, Nashville, Tullahoma, and the Tennessee heritage corridor.'
+      },
+      {
+        state: 'WV',
+        title: 'West Virginia Trail',
+        subtitle: '2 distilleries',
+        description: 'A compact river-and-mountain route with two notable craft producers.'
+      }
+    ];
+
+    let selected = distilleries[0];
+    let filtered = [...distilleries];
+
+    // --- Leaflet map: terrain/contour tiles carry elevation, roads, and place labels natively ---
+    const map = L.map('map', { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+    }).addTo(map);
+
+    fetch('https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json')
+      .then((r) => r.json())
+      .then((geo) => {
+        const targets = new Set(['Kentucky', 'Tennessee', 'West Virginia']);
+        const subset = { type: 'FeatureCollection', features: geo.features.filter((f) => targets.has(f.properties && f.properties.name)) };
+        L.geoJSON(subset, { style: { color: '#6c4728', weight: 2, dashArray: '5 4', fillOpacity: 0 } }).addTo(map);
+      })
+      .catch(() => {});
+
+    const cityGroups = {};
+    distilleries.forEach((item) => {
+      const key = `${item.city}|${item.state}`;
+      (cityGroups[key] = cityGroups[key] || []).push(item);
+    });
+
+    function markerLatLng(item) {
+      const key = `${item.city}|${item.state}`;
+      const base = CITY_COORDS[key];
+      if (!base) return null;
+      const group = cityGroups[key];
+      const n = group.length;
+      if (n === 1) return [base.lat, base.lng];
+      const idx = group.indexOf(item);
+      const angle = (2 * Math.PI * idx) / n;
+      const radius = 0.045;
+      return [base.lat + radius * Math.sin(angle), base.lng + radius * Math.cos(angle)];
+    }
+
+    const markerByName = {};
+    const markerLayer = L.layerGroup().addTo(map);
+
+    distilleries.forEach((item) => {
+      const latLng = markerLatLng(item);
+      if (!latLng) return;
+      const marker = L.circleMarker(latLng, {
+        radius: 7,
+        weight: 1.5,
+        color: '#fffaf3',
+        fillColor: STATE_COLORS[item.state] || '#6c4728',
+        fillOpacity: 0.92
+      });
+      marker.bindPopup(`
+        <div class="popup-name">${item.name}</div>
+        <div class="popup-meta">${item.city}, ${item.state} · ${item.status}<br>Founded ${item.founded}<br>${item.notable_brands || item.type}</div>
+      `);
+      marker.on('click', () => selectItem(item, { pan: false }));
+      marker.addTo(markerLayer);
+      markerByName[item.name] = marker;
+    });
+
+    const allBounds = L.latLngBounds(Object.values(markerByName).map((m) => m.getLatLng()));
+    map.invalidateSize();
+    map.fitBounds(allBounds, { padding: [24, 24] });
+    window.addEventListener('resize', () => map.invalidateSize());
+
+    function focusMap(item, pan) {
+      const marker = markerByName[item.name];
+      if (!marker) return;
+      if (pan) map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 9), { duration: 0.6 });
+      marker.openPopup();
+    }
+
+    function selectItem(item, { pan = true } = {}) {
+      selected = item;
+      if (!filtered.some((f) => f.name === item.name)) {
+        searchInput.value = '';
+        renderList(distilleries);
+      } else {
+        renderList(filtered);
+      }
+      renderDetail(item);
+      focusMap(item, pan);
+    }
+
+    function renderRouteCards() {
+      routeStrip.innerHTML = '';
+      stateRoutes.forEach((route) => {
+        const card = document.createElement('button');
+        card.className = 'route-card';
+        card.type = 'button';
+        card.innerHTML = `
+          <h3>${route.title}</h3>
+          <p><strong>${route.subtitle}</strong></p>
+          <p>${route.description}</p>
+        `;
+        card.addEventListener('click', () => filterByState(route.state));
+        routeStrip.appendChild(card);
+      });
+    }
+
+    function filterByState(state) {
+      searchInput.value = '';
+      const items = distilleries.filter((item) => item.state === state);
+      selected = items[0] || distilleries[0];
+      renderList(items);
+      renderDetail(selected);
+      const bounds = L.latLngBounds(items.map((item) => markerByName[item.name]).filter(Boolean).map((m) => m.getLatLng()));
+      if (bounds.isValid()) map.flyToBounds(bounds, { padding: [32, 32], duration: 0.6 });
+    }
+
+    function statusClass(status) {
+      if (status === 'Active') return 'status-active';
+      if (status === 'Revived') return 'status-revived';
+      return 'status-closed';
+    }
+
+    function renderList(items) {
+      filtered = items;
+      resultCount.textContent = `${items.length} shown`;
+      list.innerHTML = '';
+
+      if (!items.length) {
+        list.innerHTML = '<div class="empty">No distilleries match the current search.</div>';
+        return;
+      }
+
+      items.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'card' + (selected && selected.name === item.name ? ' active' : '');
+        card.innerHTML = `
+          <h2 class="card-name">${item.name}</h2>
+          <div class="meta-row">
+            <span class="pill">${item.city}, ${item.state}</span>
+            <span class="pill ${statusClass(item.status)}">${item.status}</span>
+          </div>
+          <p><strong>Founded:</strong> ${item.founded}</p>
+          <p><strong>Style:</strong> ${item.type}</p>
+          <p><strong>Brands:</strong> ${item.notable_brands || '—'}</p>
+        `;
+        card.addEventListener('click', () => selectItem(item));
+        list.appendChild(card);
+      });
+    }
+
+    function renderDetail(item) {
+      if (!item) {
+        detail.innerHTML = '<div class="empty">Select a distillery to view the trail note.</div>';
+        return;
+      }
+
+      detail.innerHTML = `
+        <div class="eyebrow">Selected site</div>
+        <h2 class="detail-title">${item.name}</h2>
+        <div class="meta-row">
+          <span class="pill">${item.city}, ${item.state}</span>
+          <span class="pill ${statusClass(item.status)}">${item.status}</span>
+        </div>
+
+        <div class="detail-grid">
+          <div class="info-card">
+            <div class="info-label">Founded</div>
+            <div>${item.founded}</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Type</div>
+            <div>${item.type}</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Parent company</div>
+            <div>${item.parent_company || '—'}</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Notable brands</div>
+            <div>${item.notable_brands || '—'}</div>
+          </div>
+        </div>
+
+        <p class="detail-text">${item.notes || 'No historical note available for this distillery.'}</p>
+        <p class="soft-note">Source: ${item.source}</p>
+      `;
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      const queried = distilleries.filter((item) => {
+        const haystack = [item.name, item.city, item.state, item.founded, item.status, item.type, item.parent_company, item.notable_brands, item.notes, item.source]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(term);
+      });
+
+      const match = queried[0] || queried.find((item) => item.name === selected?.name) || queried[0];
+      selected = match || distilleries[0];
+      renderList(queried);
+      renderDetail(selected);
+
+      const bounds = L.latLngBounds(queried.map((item) => markerByName[item.name]).filter(Boolean).map((m) => m.getLatLng()));
+      if (term && bounds.isValid()) map.flyToBounds(bounds, { padding: [32, 32], duration: 0.6, maxZoom: 11 });
+    });
+
+    renderRouteCards();
+    renderList(distilleries);
+    renderDetail(selected);
+  </script>
+</body>
+</html>
