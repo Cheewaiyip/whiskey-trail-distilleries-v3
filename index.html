@@ -702,8 +702,8 @@
         return haystack.includes(term);
       });
 
-      const match = queried[0] || queried.find((item) => item.name === selected?.name) || queried[0];
-      selected = match || distilleries[0];
+      const stillSelected = queried.find((item) => item.name === selected?.name);
+      selected = stillSelected || queried[0] || null;
       renderList(queried);
       renderDetail(selected);
 
